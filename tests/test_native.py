@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ctypes
 from collections.abc import Iterator
+from contextlib import nullcontext
 
 import pytest
 
@@ -260,6 +261,7 @@ def make_backend(
     data: str | None = "/fake/data",
 ):
     monkeypatch.setattr(native, "_TRACE_STREAM_SUPPORTED", True)
+    monkeypatch.setattr(native, "_discard_trace_output", lambda: nullcontext(1))
     monkeypatch.setattr(native.ctypes, "CDLL", lambda _path: library)
     return native.NativeBackend(
         library=path,
