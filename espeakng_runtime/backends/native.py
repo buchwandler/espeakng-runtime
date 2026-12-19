@@ -21,6 +21,8 @@ from ..errors import (
 from ..types import Clause, RuntimeInfo, Voice
 
 _SYSTEM_CDLL = ctypes.CDLL
+# Windows DLLs may use a different C runtime, making foreign FILE pointers unsafe.
+_TRACE_STREAM_SUPPORTED = os.name != "nt"
 
 AUDIO_OUTPUT_SYNCHRONOUS = 2
 CHARS_UTF8 = 1
@@ -43,7 +45,7 @@ _PHONEME_CALLBACK = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_char_p)
 @contextmanager
 def _discard_trace_output():
     """Provide a C ``FILE*`` sink so native trace never defaults to stdout."""
-    stdio = _SYSTEM_CDLL("msvcrt" if os.name == "nt" else None)
+    stdio = _SYSTEM_CDLL(None)
     stdio.fopen.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
     stdio.fopen.restype = ctypes.c_void_p
     stdio.fclose.argtypes = [ctypes.c_void_p]
@@ -269,7 +271,7 @@ class NativeBackend:
         self._requested_mode = requested_mode
         self._fallback_reason = fallback_reason
         self.exact_clause_api = hasattr(self._library, "espeak_TextToPhonemesWithTerminator")
-        self.phoneme_trace_api = all(
+        self.phoneme_trace_api = _TRACE_STREAM_SUPPORTED and all(
             hasattr(self._library, name)
             for name in (
                 "espeak_SetPhonemeTrace",

@@ -1,0 +1,47 @@
+schema_version: 1
+object_type: commit_audit_sheet
+versioning:
+  schema_version: 1
+  revision: 1
+release_version: v0.1.6
+git_base_ref: v0.1.5
+git_base_sha: f395f4810cc3390d8e76b0b0d10855b669568fa8
+git_head_ref: HEAD
+git_head_sha: cb11be310e69f966467de9b64f3329e3c962c3be
+git_range: f395f4810cc3390d8e76b0b0d10855b669568fa8..cb11be310e69f966467de9b64f3329e3c962c3be
+commit_count: 2
+rows:
+  - sha: 324ed2f71923225af26c4f904e228b9f7d294b1c
+    source_ref: git:324ed2f71923225af26c4f904e228b9f7d294b1c
+    short_sha: 324ed2f
+    changed_paths:
+      - espeakng_runtime/backends/native.py
+      - tests/test_native.py
+      - tests/test_parity.py
+    stats:
+      files_changed: 3
+      insertions: 67
+      deletions: 31
+    inspected: false
+    inspected_paths: []
+    observed_behavior: ""
+    public_impact: unknown
+    decision: needs_review
+    stale: false
+    evidence_subject: "fix: native backend"
+  - sha: cb11be310e69f966467de9b64f3329e3c962c3be
+    source_ref: git:cb11be310e69f966467de9b64f3329e3c962c3be
+    short_sha: cb11be3
+    changed_paths:
+      - tests/test_parity.py
+    stats:
+      files_changed: 1
+      insertions: 1
+      deletions: 0
+    inspected: false
+    inspected_paths: []
+    observed_behavior: ""
+    public_impact: unknown
+    decision: needs_review
+    stale: false
+    evidence_subject: "chore: pre-commit"

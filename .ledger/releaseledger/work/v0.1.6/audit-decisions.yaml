@@ -1,0 +1,25 @@
+rows:
+  - sha: 324ed2f71923225af26c4f904e228b9f7d294b1c
+    inspected: true
+    inspected_paths:
+      - espeakng_runtime/backends/native.py
+      - tests/test_native.py
+      - tests/test_parity.py
+    observed_behavior: Native synthesis trace writes to a null stream and restores callback and trace state, preventing phonemes from leaking to stdout.
+    public_impact: public
+    decision: accepted
+    target_entry_key: null
+    target_entry_id: null
+    notes: ""
+    stale: false
+  - sha: cb11be310e69f966467de9b64f3329e3c962c3be
+    inspected: true
+    inspected_paths:
+      - tests/test_parity.py
+    observed_behavior: Adds a blank line between tests without changing runtime behavior.
+    public_impact: internal
+    decision: internal
+    target_entry_key: null
+    target_entry_id: null
+    notes: Formatting only.
+    stale: false

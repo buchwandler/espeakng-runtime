@@ -1,0 +1,15 @@
+ tests/test_parity.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tests/test_parity.py b/tests/test_parity.py
+index aeed23e..620094f 100644
+--- a/tests/test_parity.py
++++ b/tests/test_parity.py
+@@ -40,6 +40,7 @@ def test_native_trace_does_not_write_phonemes_to_stdout(capfd) -> None:
+     assert result
+     assert captured.out == ""
+
++
+ @pytest.mark.espeak
+ def test_language_style_voice_resolution_parity() -> None:
+     if not _backends_available():

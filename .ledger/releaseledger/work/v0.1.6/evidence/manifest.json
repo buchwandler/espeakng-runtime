@@ -1,0 +1,38 @@
+{
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "additions": 67,
+      "deletions": 31,
+      "patch_file": "324ed2f71923225af26c4f904e228b9f7d294b1c.patch",
+      "patch_sha256": "e981048291bb1e746051006d3b451e6b8691c1b730410728b7a58ca0b2cd522b",
+      "paths": [
+        "espeakng_runtime/backends/native.py",
+        "tests/test_native.py",
+        "tests/test_parity.py"
+      ],
+      "sha": "324ed2f71923225af26c4f904e228b9f7d294b1c",
+      "short_sha": "324ed2f",
+      "source_ref": "git:324ed2f71923225af26c4f904e228b9f7d294b1c"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "patch_file": "cb11be310e69f966467de9b64f3329e3c962c3be.patch",
+      "patch_sha256": "799ec548b31aaa907355e718b202169ec3dce4044da15140e0d0c658dc045be4",
+      "paths": ["tests/test_parity.py"],
+      "sha": "cb11be310e69f966467de9b64f3329e3c962c3be",
+      "short_sha": "cb11be3",
+      "source_ref": "git:cb11be310e69f966467de9b64f3329e3c962c3be"
+    }
+  ],
+  "git_base_ref": "f395f4810cc3390d8e76b0b0d10855b669568fa8",
+  "git_base_sha": "f395f4810cc3390d8e76b0b0d10855b669568fa8",
+  "git_head_ref": "cb11be310e69f966467de9b64f3329e3c962c3be",
+  "git_head_sha": "cb11be310e69f966467de9b64f3329e3c962c3be",
+  "git_object_format": "sha1",
+  "include_merges": "nontrivial",
+  "object_type": "git_evidence_manifest",
+  "release_version": "v0.1.6",
+  "schema_version": 1
+}

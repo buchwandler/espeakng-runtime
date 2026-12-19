@@ -259,6 +259,7 @@ def make_backend(
     path: str = "/fake/lib.so",
     data: str | None = "/fake/data",
 ):
+    monkeypatch.setattr(native, "_TRACE_STREAM_SUPPORTED", True)
     monkeypatch.setattr(native.ctypes, "CDLL", lambda _path: library)
     return native.NativeBackend(
         library=path,
@@ -486,6 +487,25 @@ def test_native_trace_capability_absent(monkeypatch: pytest.MonkeyPatch) -> None
     assert not backend.phoneme_trace_api
     assert backend.info.phoneme_output_api == "native-translation"
     assert backend.info.phoneme_parity == "best-effort"
+    backend.close()
+
+
+def test_unsafe_trace_stream_uses_translation(monkeypatch: pytest.MonkeyPatch) -> None:
+    library = FakeNativeLibrary(trace=True)
+    backend = make_backend(monkeypatch, library)
+    backend.close()
+    monkeypatch.setattr(native, "_TRACE_STREAM_SUPPORTED", False)
+    backend = native.NativeBackend(
+        library="/fake/lib.so",
+        data="/fake/data",
+        executable=None,
+        source="test",
+        requested_mode="native",
+    )
+    assert backend.info.phoneme_output_api == "native-translation"
+    assert backend.info.phoneme_parity == "best-effort"
+    assert backend.phonemize("hello", voice="en-us")
+    assert library.synth_calls == 0
     backend.close()
 
 
